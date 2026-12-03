@@ -416,7 +416,7 @@
           <span class="font-fun text-xl sm:text-2xl font-bold tracking-wide text-amber-300">MIKULÁŠSKÝ <span class="text-white">ALZABOX</span></span>
           <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-600/40 text-amber-200 border border-amber-400/50">✨ Tajná mise</span>
         </div>
-        <p class="text-xs sm:text-sm text-slate-300">Andělská zkouška pro Eliase, Erika a Jáju • Každý splní 3 úkoly!</p>
+        <p class="text-xs sm:text-sm text-slate-300">Andělská zkouška pro Erika, Eliase a Jáju • Každý splní 3 úkoly!</p>
       </div>
     </div>
 
@@ -477,7 +477,7 @@
           <div id="terminal-banner" class="bg-gradient-to-r from-red-950/80 to-slate-900/90 border border-amber-500/30 rounded-xl p-3 mb-4 flex items-center gap-3">
             <div class="text-2xl sm:text-3xl shrink-0" id="banner-icon">🎅</div>
             <p class="text-sm sm:text-base text-slate-100 leading-snug" id="banner-text">
-              Ho ho ho, <strong class="text-amber-300">Eliasi, Eriku a Jájo</strong>! Každý z vás má <strong class="text-amber-200">3 úkoly</strong>. Až je splníte, odemknete číslici společného PINu!
+              Ho ho ho, <strong class="text-amber-300">Eriku, Eliasi a Jájo</strong>! Každý z vás má <strong class="text-amber-200">3 úkoly</strong>. Až je splníte, odemknete číslici společného PINu!
             </p>
           </div>
 
@@ -541,17 +541,6 @@
       <section class="lg:col-span-5 flex flex-col gap-3">
         <!-- Horní řada 3 malých schránek s mikulášskými pečetěmi -->
         <div class="grid grid-cols-3 gap-2.5">
-          <div id="locker-elias" class="locker-door rounded-2xl p-3 h-24 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono text-amber-200/70">#01</span>
-              <span id="locker-icon-elias" class="text-base">😈</span>
-            </div>
-            <div>
-              <div class="font-fun font-bold text-sm text-white">ELIAS</div>
-              <div id="locker-sub-elias" class="text-[11px] text-amber-200/80">0 / 3 úkoly</div>
-            </div>
-          </div>
-
           <div id="locker-erik" class="locker-door rounded-2xl p-3 h-24 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-mono text-amber-200/70">#02</span>
@@ -561,6 +550,17 @@
               <div class="font-fun font-bold text-sm text-white">ERIK</div>
               <div id="locker-sub-erik" class="text-[11px] text-amber-200/80">0 / 3 úkoly</div>
             </div>
+          </div>
+          <div id="locker-elias" class="locker-door rounded-2xl p-3 h-24 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-amber-200/70">#01</span>
+              <span id="locker-icon-elias" class="text-base">😈</span>
+            </div>
+            <div>
+              <div class="font-fun font-bold text-sm text-white">ELIAS</div>
+              <div id="locker-sub-elias" class="text-[11px] text-amber-200/80">0 / 3 úkoly</div>
+            </div>
+
           </div>
 
           <div id="locker-jaja" class="locker-door rounded-2xl p-3 h-24 flex flex-col justify-between">
@@ -589,7 +589,7 @@
 
               <div class="my-1">
                 <p class="font-fun text-[11px] font-extrabold text-red-700 uppercase tracking-wide">
-                  NADÍLKA PRO ELIASE, ERIKA A JÁJU:
+                  NADÍLKA PRO ERIKA, ELIASE A JÁJU:
                 </p>
                 <p class="font-fun text-sm sm:text-base font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-700 via-amber-600 to-red-800 leading-tight mt-0.5">
                   O JARNÍCH PRÁZDNINÁCH JEDEME DO CENTRA BABYLON LIBEREC!
@@ -628,7 +628,7 @@
               </div>
               <h3 class="font-fun text-xl sm:text-2xl font-bold text-amber-300 mb-1">MIKULÁŠSKÁ SCHRÁNKA</h3>
               <p class="text-xs sm:text-sm text-amber-100/85" id="vault-door-desc">
-                Uvnitř čeká velká společná nadílka pro Eliase, Erika i Jáju. Odemknete ji kódem po splnění všech devíti úkolů!
+                Uvnitř čeká velká společná nadílka pro Erika, Eliase i Jáju. Odemknete ji kódem po splnění všech devíti úkolů!
               </p>
             </div>
 
@@ -729,7 +729,7 @@
           </div>
 
           <h2 class="font-fun text-lg sm:text-xl font-extrabold text-red-800 uppercase tracking-wide">
-            DÁRKOVÝ POUKAZ PRO ELIASE, ERIKA A JÁJU:
+            DÁRKOVÝ POUKAZ PRO ERIKA, ELIASE A JÁJU:
           </h2>
 
           <div class="bg-gradient-to-r from-red-50 via-amber-100/90 to-red-50 border-2 border-dashed border-amber-500 rounded-2xl p-3 sm:p-4 my-2.5 shadow-inner">
@@ -979,9 +979,38 @@
     }
 
     /* =========================================================================
-       3. DATA ÚKOLŮ PRO ELIASE, ERIKA A JÁJU (PIN: 5 - 9 - 3)
+       3. DATA ÚKOLŮ PRO ERIKA, ELIASE A JÁJU (PIN: 5 - 9 - 3)
        ========================================================================= */
     const KIDS_DATA = [
+            {
+        id: 'erik',
+        name: 'Erik',
+        avatar: '👦',
+        taskType: 'lattice',
+        taskBadge: 'Indické násobení (2×2)',
+        subtitle: 'Dvouciferné × dvouciferné: nahoře a vpravo čísla, v mřížce desítky/jednotky, dole v řádku šikmé součty.',
+        pinDigit: '9',
+        problems: [
+          {
+            id: 'erik-1',
+            label: '1. příklad',
+            solved: false,
+            data: buildLattice2x2Problem([4, 6], [1, 5]) // 46 * 15 = 675
+          },
+          {
+            id: 'erik-2',
+            label: '2. příklad',
+            solved: false,
+            data: buildLattice2x2Problem([3, 5], [1, 4]) // 35 * 14 = 490
+          },
+          {
+            id: 'erik-3',
+            label: '3. příklad',
+            solved: false,
+            data: buildLattice2x2Problem([2, 4], [3, 2]) // 24 * 32 = 768
+          }
+        ]
+      },
       {
         id: 'elias',
         name: 'Elias',
@@ -1008,35 +1037,6 @@
             label: '3. příklad',
             solved: false,
             data: buildLattice2x2Problem([2, 7], [2, 3]) // 27 * 23 = 621
-          }
-        ]
-      },
-      {
-        id: 'erik',
-        name: 'Erik',
-        avatar: '👦',
-        taskType: 'lattice',
-        taskBadge: 'Indické násobení (2×2)',
-        subtitle: 'Dvouciferné × dvouciferné: nahoře a vpravo čísla, v mřížce desítky/jednotky, dole v řádku šikmé součty.',
-        pinDigit: '9',
-        problems: [
-          {
-            id: 'erik-1',
-            label: '1. příklad',
-            solved: false,
-            data: buildLattice2x2Problem([4, 6], [1, 5]) // 46 * 15 = 675
-          },
-          {
-            id: 'erik-2',
-            label: '2. příklad',
-            solved: false,
-            data: buildLattice2x2Problem([3, 5], [1, 4]) // 35 * 14 = 490
-          },
-          {
-            id: 'erik-3',
-            label: '3. příklad',
-            solved: false,
-            data: buildLattice2x2Problem([2, 4], [3, 2]) // 24 * 32 = 768
           }
         ]
       },
@@ -1929,7 +1929,7 @@
       lockBadge.textContent = '🔒 ZAPEČETĚNO';
 
       document.getElementById('banner-icon').textContent = '🎅';
-      document.getElementById('banner-text').innerHTML = `Ho ho ho, <strong class="text-amber-300">Eliasi, Eriku a Jájo</strong>! Každý z vás má <strong class="text-amber-200">3 úkoly</strong>. Až je splníte, odemknete číslici společného PINu!`;
+      document.getElementById('banner-text').innerHTML = `Ho ho ho, <strong class="text-amber-300">Eriku, Eliasi a Jájo</strong>! Každý z vás má <strong class="text-amber-200">3 úkoly</strong>. Až je splníte, odemknete číslici společného PINu!`;
 
       renderDashboard();
     }
