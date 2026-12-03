@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mikulášský AlzaBox – Tajná mise pro Erika, Eliase a Jáju</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --st-red: #dc2626;
+      --st-dark-red: #7f1d1d;
+      --st-gold: #fbbf24;
+      --st-amber: #d97706;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(ellipse at top, #172a54 0%, #081026 62%, #030612 100%);
+      min-height: 100vh;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .font-fun {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    /* Vánoční světelný řetěz */
+    .fairy-lights {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 12px;
+      position: relative;
+    }
+    .fairy-lights::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 2%;
+      right: 2%;
+      height: 3px;
+      background: #1e293b;
+      border-radius: 99px;
+      z-index: 0;
+    }
+    .bulb {
+      width: 14px;
+      height: 20px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      position: relative;
+      z-index: 1;
+      animation: twinkle 1.8s infinite alternate;
+    }
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 4px;
+      width: 6px;
+      height: 5px;
+      background: #334155;
+      border-radius: 2px;
+    }
+    .bulb-red { background: #ef4444; box-shadow: 0 0 14px #ef4444; animation-delay: 0s; }
+    .bulb-gold { background: #fbbf24; box-shadow: 0 0 14px #fbbf24; animation-delay: 0.45s; }
+    .bulb-green { background: #22c55e; box-shadow: 0 0 14px #22c55e; animation-delay: 0.9s; }
+    .bulb-blue { background: #38bdf8; box-shadow: 0 0 14px #38bdf8; animation-delay: 1.35s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.55; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Tělo Mikulášského Boxu */
+    .st-box-shell {
+      background: linear-gradient(155deg, #450a0a 0%, #1e070a 48%, #0f172a 100%);
+      border: 4px solid #f59e0b;
+      box-shadow:
+        0 25px 65px -12px rgba(0, 0, 0, 0.88),
+        0 0 35px rgba(245, 158, 11, 0.25),
+        inset 0 1px 2px rgba(254, 240, 138, 0.25);
+    }
+
+    .gold-shimmer-bar {
+      background: linear-gradient(90deg, #b45309, #fde047, #f59e0b, #fef08a, #b45309);
+      background-size: 200% 100%;
+      animation: goldFlow 4s linear infinite;
+    }
+
+    @keyframes goldFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Malé mikulášské schránky / pečetě */
+    .locker-door {
+      background: linear-gradient(160deg, #7f1d1d 0%, #450a0a 100%);
+      border: 2px solid #b45309;
+      transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .locker-door::after {
+      content: '';
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 28px;
+      border-radius: 99px;
+      background: #92400e;
+    }
+
+    .locker-door.unlocked {
+      background: linear-gradient(160deg, #b45309 0%, #78350f 100%);
+      border-color: #fde047;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.45);
+    }
+
+    .locker-door.unlocked::after {
+      background: #fef08a;
+      box-shadow: 0 0 10px #fde047;
+    }
+
+    /* 3D Velká Mikulášská dárková schránka */
+    .gift-vault-wrapper {
+      perspective: 1300px;
+    }
+
+    .gift-vault-door {
+      transform-origin: left center;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .gift-vault-door.open {
+      transform: rotateY(-116deg);
+    }
+
+    /* Animace zatřesení při čertovské chybě */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: gentleShake 0.45s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.82); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .pop-in {
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Skrytí šipek u input[type=number] */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Dvouciferné indické násobení 2x2:
+       Sloupce 1 a 2: horní číslice, mřížka 2x2, a VŠECHNA výsledková políčka
+       v JEDNÉ vodorovné řádce dole pod mřížkou (řádek 4). */
+    .lattice-2x2-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 74px));
+      grid-template-rows: 44px repeat(2, minmax(0, 78px)) 58px;
+      justify-content: center;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .lattice-slot {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+    }
+
+    .lattice-box-2x2 {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #0f172a;
+      border: 2.5px solid #f59e0b;
+      overflow: hidden;
+    }
+
+    .lattice-tens-zone {
+      position: absolute;
+      inset: 0;
+      background: rgba(56, 189, 248, 0.16);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      transition: background 0.15s ease;
+    }
+
+    .lattice-ones-zone {
+      position: absolute;
+      inset: 0;
+      background: rgba(245, 158, 11, 0.16);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      transition: background 0.15s ease;
+    }
+
+    .lattice-tens-zone.band-active {
+      background: rgba(56, 189, 248, 0.52);
+    }
+
+    .lattice-ones-zone.band-active {
+      background: rgba(251, 191, 36, 0.55);
+    }
+
+    .lattice-diag-line {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .lattice-mini-input {
+      position: relative;
+      z-index: 5;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 14px;
+      text-align: center;
+      padding: 0;
+      line-height: 1;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .lattice-mini-input:focus {
+      outline: none;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.75);
+      transform: scale(1.08);
+      z-index: 20;
+    }
+
+    .lattice-result-input {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2.5px solid #fbbf24;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      text-align: center;
+      padding: 0;
+      box-shadow: 0 4px 0 rgba(180, 83, 9, 0.55), 0 6px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .lattice-result-input:focus {
+      outline: none;
+      border-color: #fde047;
+      box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.8), 0 4px 0 rgba(180, 83, 9, 0.6);
+      transform: scale(1.06);
+    }
+
+    .band-ring {
+      box-shadow: 0 0 0 3px #fde047, 0 0 16px rgba(253, 224, 71, 0.85) !important;
+      border-color: #fef08a !important;
+    }
+
+    .field-correct {
+      background-color: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+    }
+
+    .field-wrong {
+      background-color: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+
+    /* 3patrová pyramida na zlatohnědém trojúhelníku (dle metody Hejného) */
+    .hejni-triangle-bg {
+      background: linear-gradient(135deg, #c29b61 0%, #b3894d 49.9%, #9b733c 50%, #8a6431 100%);
+      clip-path: polygon(50% 0%, 4% 100%, 96% 100%);
+    }
+    .hejni-brick-given {
+      background: linear-gradient(180deg, #f6efe2 0%, #eadbc3 100%);
+      border: 2px solid #b59467;
+      box-shadow: 0 4px 0 #8f6e43, 0 6px 12px rgba(0, 0, 0, 0.25);
+      color: #4a2e14;
+    }
+    .hejni-brick-input {
+      background: #f9f4eb;
+      border: 2px solid #b59467;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.14), 0 3px 0 #8f6e43;
+      color: #3b230d;
+    }
+    .hejni-brick-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.65), 0 3px 0 #8f6e43;
+      background: #ffffff;
+    }
+
+    /* Zvýraznění trojice cihel v pyramidě */
+    .pyr-active-target {
+      box-shadow: 0 0 0 4px #fde047, 0 0 22px rgba(253, 224, 71, 0.9) !important;
+      border-color: #eab308 !important;
+      z-index: 25;
+    }
+    .pyr-related-brick {
+      box-shadow: 0 0 0 3px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.85) !important;
+      border-color: #0284c7 !important;
+      transform: scale(1.05);
+      z-index: 20;
+    }
+
+    /* Klávesnice Mikulášského Boxu */
+    .keypad-btn {
+      background: linear-gradient(180deg, #991b1b 0%, #450a0a 100%);
+      border: 1px solid #d97706;
+      box-shadow: 0 4px 0 #270606;
+      transition: all 0.1s;
+    }
+    .keypad-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #270606;
+    }
+    .keypad-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Optimalizovaný tisk poukazu na A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        min-height: auto !important;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #voucher-modal {
+        position: static !important;
+        display: block !important;
+        background: none !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #printable-voucher, #printable-voucher * {
+        visibility: visible;
+      }
+      #printable-voucher {
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        border: 3px solid #d97706 !important;
+        background: #fffbeb !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6 flex flex-col items-center justify-center relative">
+
+  <!-- Plátno pro padající sníh na pozadí -->
+  <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Plátno pro slavnostní konfety -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Horní lišta s názvem, zvukem a resetem -->
+  <header class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-3 mb-3 px-2 relative z-10">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-600 to-red-800 border-2 border-amber-300 text-white flex items-center justify-center shadow-lg text-2xl sm:text-3xl">
+        🎅
+      </div>
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-fun text-xl sm:text-2xl font-bold tracking-wide text-amber-300">MIKULÁŠSKÝ <span class="text-white">ALZABOX</span></span>
+          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-600/40 text-amber-200 border border-amber-400/50">✨ Tajná mise</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300">Andělská zkouška pro Eliase, Erika a Jáju • Každý splní 3 úkoly!</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button type="button" id="sound-toggle" onclick="toggleSound()" class="px-3.5 py-2 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-amber-500/40 text-sm font-semibold flex items-center gap-2 transition cursor-pointer" title="Zapnout/Vypnout zvuky">
+        <span id="sound-icon">🔔</span>
+        <span class="hidden sm:inline text-amber-100" id="sound-label">Zvuky zapnuty</span>
+      </button>
+      <button type="button" onclick="askResetGame()" class="px-3.5 py-2 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer" title="Začít znovu">
+        ↻ Nová hra
+      </button>
+    </div>
+  </header>
+
+  <!-- SVÍTÍCÍ VÁNOČNÍ ŘETĚZ NAD BOXEM -->
+  <div class="w-full max-w-5xl px-4 mb-1 relative z-10" aria-hidden="true">
+    <div class="fairy-lights">
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-blue"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-blue"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-blue"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-gold"></span>
+    </div>
+  </div>
+
+  <!-- HLAVNÍ TĚLO MIKULÁŠSKÉHO ALZABOXU -->
+  <main class="w-full max-w-5xl st-box-shell rounded-3xl p-4 sm:p-6 md:p-8 relative z-10">
+    <!-- Horní zlatý svítící pruh boxu -->
+    <div class="w-full h-2.5 rounded-full gold-shimmer-bar mb-6 shadow-[0_0_20px_rgba(251,191,36,0.5)]"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- LEVÁ ČÁST: DOTYKOVÝ DISPLEJ & KLÁVESNICE (7 sloupců) -->
+      <section class="lg:col-span-7 flex flex-col gap-5">
+
+        <!-- Dotykový mikulášský terminál -->
+        <div class="bg-slate-950/90 border-4 border-amber-500/80 rounded-2xl p-4 sm:p-5 shadow-inner relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-amber-500/25 pb-3 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">👼</span>
+              <h1 class="font-fun text-lg sm:text-xl font-bold text-amber-300">Mikulášský terminál • Nadílka</h1>
+            </div>
+            <span id="progress-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-red-950 text-amber-300 border border-amber-500/40">
+              Pečetě: 0 / 3
+            </span>
+          </div>
+
+          <!-- Uvítací / stavový řádek -->
+          <div id="terminal-banner" class="bg-gradient-to-r from-red-950/80 to-slate-900/90 border border-amber-500/30 rounded-xl p-3 mb-4 flex items-center gap-3">
+            <div class="text-2xl sm:text-3xl shrink-0" id="banner-icon">🎅</div>
+            <p class="text-sm sm:text-base text-slate-100 leading-snug" id="banner-text">
+              Ho ho ho, <strong class="text-amber-300">Eliasi, Eriku a Jájo</strong>! Každý z vás má <strong class="text-amber-200">3 úkoly</strong>. Až je splníte, odemknete číslici společného PINu!
+            </p>
+          </div>
+
+          <!-- 3 KARTY PROFILŮ DĚTÍ (Elias, Erik, Jája) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4" id="kids-cards">
+            <!-- Generováno dynamicky přes JS -->
+          </div>
+
+          <!-- 3 MIKULÁŠSKÉ PEČETĚ / ZÁMKY NAD KLÁVESNICÍ -->
+          <div class="bg-red-950/40 border border-amber-500/35 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-amber-300 font-bold flex items-center gap-1.5">
+                <span>🔏</span> Mikulášské pečetě PINu
+              </div>
+              <div class="text-xs text-slate-300">Pořadí číslic podle karet vlevo</div>
+            </div>
+            <div class="flex items-center gap-2.5" id="pin-slots">
+              <!-- Generováno dynamicky přes JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- OVLÁDACÍ PANEL S NUMERICKOU KLÁVESNICÍ -->
+        <div id="keypad-section" class="bg-red-950/55 border-2 border-amber-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-5 transition-all">
+          <div class="flex-1 text-center sm:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-amber-500/30 text-xs font-bold text-amber-300 mb-2" id="keypad-status-pill">
+              🔒 Čeká se na všechna andělská razítka
+            </div>
+            <h2 class="font-fun text-lg sm:text-xl font-bold text-white mb-1">Zadejte 3místný tajný kód</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mb-3" id="keypad-hint">
+              Naťukejte odemčené číslice na klávesnici a stiskněte zlaté <strong class="text-amber-300">OK</strong>.
+            </p>
+
+            <!-- Displej zadaného kódu -->
+            <div class="bg-slate-950 border-2 border-amber-500/50 rounded-xl py-2.5 px-4 flex items-center justify-center sm:justify-start gap-3 max-w-[230px] mx-auto sm:mx-0">
+              <span class="text-xs text-amber-400/80 font-mono font-bold">PIN:</span>
+              <span id="typed-pin-display" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-[0.35em] text-amber-300">___</span>
+            </div>
+            <p id="keypad-feedback" class="text-xs font-semibold mt-2 min-h-[18px] text-rose-300"></p>
+          </div>
+
+          <!-- Numerická klávesnice 0-9 -->
+          <div class="grid grid-cols-3 gap-2 w-full max-w-[250px]" id="numpad">
+            <button type="button" onclick="pressKey('1')" class="keypad-btn rounded-xl py-2.5 font-fun text-xl font-bold text-amber-50 cursor-pointer" disabled>1</button>
+            <button type="button" onclick="pressKey('2')" class="keypad-btn rounded-xl py-2.5 font-fun text-xl font-bold text-amber-50 cursor-pointer" disabled>2</button>
+            <button type="button" onclick="pressKey('3')" class="keypad-btn rounded-xl py-2.5 font-fun text-xl font-bold text-amber-50 cursor-pointer" disabled>3</button>
+            <button type="button" onclick="pressKey('4')" class="keypad-btn rounded-xl py-2.5 font-fun text-xl font-bold text-amber-50 cursor-pointer" disabled>4</button>
+            <button type="button" onclick="pressKey('5')" class="keypad-btn rounded-xl py-2.5 font-fun text-xl font-bold text-amber-50 cursor-pointer" disabled>5</button>
+            <button type="button" onclick="pressKey('6')" class="keypad-btn rounded-xl py-2.5 font-fun text-xl font-bold text-amber-50 cursor-pointer" disabled>6</button>
+            <button type="button" onclick="pressKey('7')" class="keypad-btn rounded-xl py-2.5 font-fun text-xl font-bold text-amber-50 cursor-pointer" disabled>7</button>
+            <button type="button" onclick="pressKey('8')" class="keypad-btn rounded-xl py-2.5 font-fun text-xl font-bold text-amber-50 cursor-pointer" disabled>8</button>
+            <button type="button" onclick="pressKey('9')" class="keypad-btn rounded-xl py-2.5 font-fun text-xl font-bold text-amber-50 cursor-pointer" disabled>9</button>
+            <button type="button" onclick="clearPinInput()" class="keypad-btn rounded-xl py-2.5 font-bold text-sm text-rose-200 cursor-pointer" disabled title="Smazat">⌫</button>
+            <button type="button" onclick="pressKey('0')" class="keypad-btn rounded-xl py-2.5 font-fun text-xl font-bold text-amber-50 cursor-pointer" disabled>0</button>
+            <button type="button" onclick="submitPinCode()" id="btn-submit-pin" class="keypad-btn !bg-gradient-to-b !from-amber-300 !to-amber-500 !border-yellow-200 rounded-xl py-2 font-fun text-base sm:text-lg font-extrabold text-red-950 cursor-pointer tracking-wide" disabled>OK</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRAVÁ ČÁST: MIKULÁŠSKÉ SCHRÁNKY BOXU (5 sloupců) -->
+      <section class="lg:col-span-5 flex flex-col gap-3">
+        <!-- Horní řada 3 malých schránek s mikulášskými pečetěmi -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div id="locker-elias" class="locker-door rounded-2xl p-3 h-24 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-amber-200/70">#01</span>
+              <span id="locker-icon-elias" class="text-base">😈</span>
+            </div>
+            <div>
+              <div class="font-fun font-bold text-sm text-white">ELIAS</div>
+              <div id="locker-sub-elias" class="text-[11px] text-amber-200/80">0 / 3 úkoly</div>
+            </div>
+          </div>
+
+          <div id="locker-erik" class="locker-door rounded-2xl p-3 h-24 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-amber-200/70">#02</span>
+              <span id="locker-icon-erik" class="text-base">😈</span>
+            </div>
+            <div>
+              <div class="font-fun font-bold text-sm text-white">ERIK</div>
+              <div id="locker-sub-erik" class="text-[11px] text-amber-200/80">0 / 3 úkoly</div>
+            </div>
+          </div>
+
+          <div id="locker-jaja" class="locker-door rounded-2xl p-3 h-24 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-amber-200/70">#03</span>
+              <span id="locker-icon-jaja" class="text-base">😈</span>
+            </div>
+            <div>
+              <div class="font-fun font-bold text-sm text-white">JÁJA</div>
+              <div id="locker-sub-jaja" class="text-[11px] text-amber-200/80">0 / 3 úkoly</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VELKÁ ZLATÁ/ČERVENÁ MIKULÁŠSKÁ SCHRÁNKA (3D otevírací) -->
+        <div class="gift-vault-wrapper flex-1 min-h-[385px] sm:min-h-[425px] relative rounded-2xl bg-slate-950 border-2 border-amber-400 overflow-hidden shadow-inner">
+
+          <!-- VNITŘEK SCHRÁNKY (NÁHLED MIKULÁŠSKÉHO POUKAZU) -->
+          <div class="absolute inset-0 p-3 sm:p-3.5 flex flex-col items-center justify-center text-center bg-gradient-to-br from-red-700 via-amber-400 to-red-800 text-zinc-900">
+            <div class="bg-amber-50/95 backdrop-blur rounded-2xl p-3 sm:p-3.5 shadow-xl border-4 border-amber-400 w-full h-full flex flex-col justify-between relative overflow-hidden">
+
+              <div class="flex items-center justify-between w-full text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-red-700 border-b border-amber-300 pb-1">
+                <span>🎅 MIKULÁŠSKÝ POUKAZ</span>
+                <span>✨ JARNÍ PRÁZDNINY</span>
+              </div>
+
+              <div class="my-1">
+                <p class="font-fun text-[11px] font-extrabold text-red-700 uppercase tracking-wide">
+                  NADÍLKA PRO ELIASE, ERIKA A JÁJU:
+                </p>
+                <p class="font-fun text-sm sm:text-base font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-700 via-amber-600 to-red-800 leading-tight mt-0.5">
+                  O JARNÍCH PRÁZDNINÁCH JEDEME DO CENTRA BABYLON LIBEREC!
+                </p>
+              </div>
+
+              <div class="bg-amber-100/85 border border-amber-300 rounded-xl p-2 text-left text-[10px] sm:text-[11px] text-zinc-800 space-y-0.5 leading-tight">
+                <div>🏨 Pokoj <strong>SUPER</strong> & dobré jídlo </div>
+                <div>🌊 Kdykoliv budeme chtít: <strong>Aquapark, Funpark & Labyrint</strong></div>
+                <div>🚀 Můžeme projít i <strong>iQLANDIA & iQPARK</strong></div>
+                <div>🗝️ <strong>Hledání tajného pokoje</strong> & 📸 <strong>Fotokoutek</strong></div>
+                <div>🍹 Nápoj na Lobby baru (<em>Blue Ocean / Tropical Strawberry</em>)</div>
+                <div class="text-sky-800 font-bold">⛷️ Pokud bude sníh, přidá se i lyžování!</div>
+              </div>
+
+              <div class="w-full pt-1.5">
+                <button type="button" onclick="openGrandVoucherModal()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-fun font-bold text-xs sm:text-sm shadow-md transition cursor-pointer">
+                  📜 Koukneme na celý poukaz & vytisknout
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PŘEDNÍ DVEŘE VELKÉ MIKULÁŠSKÉ SCHRÁNKY -->
+          <div id="gift-vault-door" class="gift-vault-door absolute inset-0 bg-gradient-to-br from-red-800 via-red-900 to-red-950 p-5 flex flex-col justify-between border-2 border-amber-400 rounded-2xl z-10">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-md bg-black/40 text-xs font-mono text-amber-300 border border-amber-400/40">NADÍLKA XL • #05</span>
+              <span id="vault-lock-badge" class="px-3 py-1 rounded-full bg-black/40 text-amber-200 border border-amber-400/50 text-xs font-bold">
+                🔒 ZAPEČETĚNO
+              </span>
+            </div>
+
+            <div class="text-center my-auto px-2">
+              <div class="w-24 h-24 mx-auto mb-3 rounded-3xl bg-gradient-to-b from-amber-400/20 to-black/40 border-2 border-amber-400/70 flex items-center justify-center text-5xl shadow-inner">
+                🎅
+              </div>
+              <h3 class="font-fun text-xl sm:text-2xl font-bold text-amber-300 mb-1">MIKULÁŠSKÁ SCHRÁNKA</h3>
+              <p class="text-xs sm:text-sm text-amber-100/85" id="vault-door-desc">
+                Uvnitř čeká velká společná nadílka pro Eliase, Erika i Jáju. Odemknete ji kódem po splnění všech devíti úkolů!
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-amber-400/30">
+              <span class="text-[11px] text-amber-300/80 font-semibold">✨ NEBESKÁ & ČERTOVSKÁ POŠTA</span>
+              <div class="w-3.5 h-10 rounded-full bg-gradient-to-b from-yellow-200 via-amber-400 to-amber-600 border border-yellow-100 shadow"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- Spodní lišta boxu s nenápadným rodičovským tlačítkem pro rychlý test 
+    <div class="mt-5 pt-3 border-t border-amber-500/20 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+      <span>🎄 Mikulášská edice • Indické násobení & Hejného pyramidy</span>
+      <button type="button" onclick="parentQuickUnlock()" class="px-2.5 py-1 rounded-lg bg-slate-900/70 hover:bg-slate-800 text-slate-400 hover:text-amber-300 border border-slate-700/80 transition cursor-pointer" title="Odemkne všechny úkoly pro rychlé otestování rodičem">
+        🔑 Rychlý test (odemknout vše)
+      </button>
+    </div>
+    -->
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODÁLNÍ OKNO PRO ÚKOLY KONKRÉTNÍHO DÍTĚTE (3 PŘÍKLADY NA DÍTĚ)       -->
+  <!-- ===================================================================== -->
+  <div id="task-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div id="task-modal-card" class="bg-slate-900 border-2 border-amber-400 rounded-3xl w-full max-w-2xl p-4 sm:p-6 shadow-2xl my-auto relative">
+
+      <!-- Hlavička modálu -->
+      <div class="flex items-start justify-between gap-3 border-b border-amber-500/25 pb-3 mb-3">
+        <div class="flex items-center gap-3">
+          <div id="modal-avatar" class="w-12 h-12 rounded-2xl bg-red-900/60 border border-amber-400 flex items-center justify-center text-2xl">
+            👦
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="modal-title" class="font-fun text-xl sm:text-2xl font-bold text-white">Zkouška</h2>
+              <span id="modal-tag" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-400 text-red-950">Metoda</span>
+            </div>
+            <p id="modal-subtitle" class="text-xs sm:text-sm text-slate-300">Popis úkolu</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeTaskModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center font-bold text-lg cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Přepínač mezi 3 příklady daného dítěte -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2" id="problem-tabs">
+          <!-- Generováno dynamicky: Příklady 1, 2, 3 -->
+        </div>
+
+        <button type="button" onclick="toggleHelpBox()" class="px-3 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/50 text-amber-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer">
+          👼 Nápověda
+        </button>
+      </div>
+
+      <!-- Rozbalovací box s Nápovědou -->
+      <div id="modal-help-box" class="hidden mb-3 bg-amber-950/55 border border-amber-400/50 rounded-2xl p-3.5 text-xs sm:text-sm text-amber-100 leading-relaxed">
+        <!-- Naplní se dynamicky -->
+      </div>
+
+      <!-- Dynamický obsah aktuálního příkladu -->
+      <div id="modal-task-body" class="bg-slate-950/85 border border-slate-800 rounded-2xl p-3 sm:p-5 mb-3">
+        <!-- Generováno přes JS -->
+      </div>
+
+      <!-- Zpětná vazba -->
+      <div id="modal-feedback" class="hidden rounded-xl p-3 mb-3 text-sm font-semibold text-center"></div>
+
+      <!-- Spodní tlačítka -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="closeTaskModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition cursor-pointer">
+          ← Zpět k boxu
+        </button>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="checkCurrentProblem()" id="btn-check-task" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-red-950 font-fun font-bold text-base shadow-lg shadow-amber-400/25 transition cursor-pointer">
+            👼 Zkontrolovat příklad
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLAVNOSTNÍ VELKÝ MIKULÁŠSKÝ POUKAZ (CELÁ OBRAZOVKA / TISK)            -->
+  <!-- ===================================================================== -->
+  <div id="voucher-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-2.5 sm:p-5 overflow-y-auto">
+    <div id="printable-voucher" class="pop-in bg-gradient-to-br from-red-700 via-amber-400 to-red-800 p-2 sm:p-3 rounded-[2rem] max-w-2xl w-full shadow-2xl my-auto">
+      <div class="bg-amber-50 rounded-[1.6rem] p-4 sm:p-7 text-zinc-900 border-4 border-amber-400 relative overflow-hidden">
+
+        <div class="text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-red-100 text-red-800 font-extrabold text-xs sm:text-sm uppercase tracking-wider mb-2 border border-red-300">
+            <span>🎅</span> Mikulášská nadílka • Pečeť odemčena <span>👼</span>
+          </div>
+
+          <h2 class="font-fun text-lg sm:text-xl font-extrabold text-red-800 uppercase tracking-wide">
+            DÁRKOVÝ POUKAZ PRO ELIASE, ERIKA A JÁJU:
+          </h2>
+
+          <div class="bg-gradient-to-r from-red-50 via-amber-100/90 to-red-50 border-2 border-dashed border-amber-500 rounded-2xl p-3 sm:p-4 my-2.5 shadow-inner">
+            <p class="font-fun text-xl sm:text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-700 via-amber-600 to-red-800 leading-snug">
+              O JARNÍCH PRÁZDNINÁCH JEDEME DO CENTRA BABYLON LIBEREC!
+            </p>
+          </div>
+        </div>
+
+        <!-- Kompletní seznam všeho, co prázdniny obsahují -->
+        <div class="bg-white/95 border-2 border-amber-300 rounded-2xl p-3.5 sm:p-5 my-3 text-left shadow-sm">
+          <div class="font-fun text-sm sm:text-base font-bold text-red-800 uppercase tracking-wider mb-2.5 flex items-center gap-2 border-b border-amber-200 pb-1.5">
+            <span>🎁</span> Co všechno prázdniny obsahují:
+          </div>
+
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-800 font-semibold">
+            <li class="flex items-start gap-2.5">
+              <span class="text-base sm:text-lg leading-none mt-0.5">🏨</span>
+              <span><strong>Ubytování v pokoji Superior</strong></span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-base sm:text-lg leading-none mt-0.5">🍽️</span>
+              <span><strong>Dobré jídlo</strong></span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-base sm:text-lg leading-none mt-0.5">🌊</span>
+              <span><strong>Kdykoliv budeme chtít</strong> do <strong>Aquaparku</strong>, <strong>Funparku</strong> a do zrcadlového <strong>Labyrintu</strong></span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-base sm:text-lg leading-none mt-0.5">🚀</span>
+              <span><strong>Neomezený vstup</strong> do science centra <strong>iQLANDIA</strong> a do <strong>iQPARKU</strong></span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-base sm:text-lg leading-none mt-0.5">🗝️</span>
+              <span><strong>Hledání tajného pokoje</strong></span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-base sm:text-lg leading-none mt-0.5">📸</span>
+              <span><strong>Poukaz do Fotokoutku</strong></span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-base sm:text-lg leading-none mt-0.5">🍹</span>
+              <span><strong>Míchaný nápoj na Lobby baru pro každého z vás</strong> (na výběr <span class="text-sky-700 font-bold">Blue Ocean</span> nebo <span class="text-rose-600 font-bold">Tropical Strawberry</span>)</span>
+            </li>
+          </ul>
+
+          <div class="mt-3 pt-2.5 border-t border-dashed border-sky-300 bg-sky-50/90 rounded-xl px-3 py-2 flex items-center gap-2.5 text-xs sm:text-sm font-bold text-sky-900">
+            <span class="text-lg sm:text-xl">⛷️❄️</span>
+            <span>Pokud bude sníh, přidá se i lyžování!</span>
+          </div>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center justify-center gap-2.5 mt-4">
+          <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-2xl bg-red-700 hover:bg-red-600 text-white font-fun font-bold text-sm sm:text-base shadow-md transition cursor-pointer">
+            🖨️ Vytisknout poukaz (A4)
+          </button>
+          <button type="button" onclick="triggerCelebrationEffects()" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-red-950 font-fun font-bold text-sm sm:text-base shadow-md transition cursor-pointer">
+            ✨ Znovu fanfáru a konfety
+          </button>
+          <button type="button" onclick="closeVoucherModal()" class="px-4 py-2.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white font-fun font-bold text-sm sm:text-base transition cursor-pointer">
+            Zpátky
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Potvrzovací okno pro reset hry -->
+  <div id="reset-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-amber-500/60 rounded-2xl max-w-sm w-full p-5 text-center shadow-2xl">
+      <div class="text-3xl mb-2">🎅</div>
+      <h3 class="font-fun text-xl font-bold text-white mb-1">Začít novou mikulášskou hru?</h3>
+      <p class="text-sm text-slate-300 mb-5">Všechny splněné příklady i mikulášská schránka se znovu zamknou.</p>
+      <div class="flex items-center justify-center gap-3">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm cursor-pointer">Zrušit</button>
+        <button type="button" onclick="confirmResetGame()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-red-950 font-bold text-sm cursor-pointer">Ano, resetovat</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. MIKULÁŠSKÝ ZVUKOVÝ SYNTETIZÁTOR (Web Audio API)
+       ========================================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.14, type = 'sine', volume = 0.15, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+
+        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playBellClick() {
+      playTone(1318.5, 0.13, 'sine', 0.09, 0);
+      playTone(1760.0, 0.17, 'sine', 0.07, 0.03);
+    }
+
+    function playDevilGrowl() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(115, ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(66, ctx.currentTime + 0.36);
+
+        gain.gain.setValueAtTime(0.16, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.38);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.4);
+      } catch (e) {}
+    }
+
+    function playAngelChime() {
+      const notes = [
+        { f: 783.99, d: 0.16, t: 0.00 },
+        { f: 987.77, d: 0.16, t: 0.10 },
+        { f: 1174.66, d: 0.18, t: 0.20 },
+        { f: 1567.98, d: 0.36, t: 0.30 }
+      ];
+      notes.forEach(n => playTone(n.f, n.d, 'sine', 0.16, n.t));
+    }
+
+    function playChristmasFanfare() {
+      const jingle = [
+        { f: 659.25, d: 0.16, t: 0.00 },
+        { f: 659.25, d: 0.16, t: 0.18 },
+        { f: 659.25, d: 0.32, t: 0.36 },
+        { f: 659.25, d: 0.16, t: 0.72 },
+        { f: 659.25, d: 0.16, t: 0.90 },
+        { f: 659.25, d: 0.32, t: 1.08 },
+        { f: 659.25, d: 0.16, t: 1.44 },
+        { f: 783.99, d: 0.16, t: 1.62 },
+        { f: 523.25, d: 0.22, t: 1.80 },
+        { f: 587.33, d: 0.14, t: 2.04 },
+        { f: 659.25, d: 0.55, t: 2.20 }
+      ];
+      jingle.forEach(n => {
+        playTone(n.f, n.d, 'triangle', 0.18, n.t);
+        playTone(n.f * 2, n.d, 'sine', 0.07, n.t);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔔' : '🔕';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Zvuky zapnuty' : 'Zvuky vypnuty';
+      if (soundEnabled) playBellClick();
+    }
+
+    /* =========================================================================
+       2. VÝPOČETNÍ LOGIKA PRO DVOJCIFERNÉ INDICKÉ NÁSOBENÍ 2×2
+       - Nahoře: topDigits = [a1, a2] (sloupce c = 0, 1)
+       - Vpravo: rightDigits = [b1, b2] (řádky r = 0, 1)
+       - Úhlopříčka z pravého horního rohu do levého dolního rohu (/):
+         vlevo nahoře = desítky (t), vpravo dole = jednotky (o)
+       - Šikmé pásy zprava doleva (band 0..3):
+         Pro buňku (r, c):
+           oBand = (1 - c) + (1 - r)
+           tBand = oBand + 1
+       - VŠECHNA výsledková políčka (3 políčka: pás 2, pás 1, pás 0) jsou
+         v JEDNÉ vodorovné řádce dole pod mřížkou (přesně kam ukazuje
+         červená šipka ze screenshotu – žádné políčko vlevo vedle řádku mřížky).
+       ========================================================================= */
+    function buildLattice2x2Problem(topDigits, rightDigits) {
+      const cells = [];
+      for (let r = 0; r < 2; r++) {
+        const rowArr = [];
+        for (let c = 0; c < 2; c++) {
+          const prod = rightDigits[r] * topDigits[c];
+          rowArr.push({
+            t: Math.floor(prod / 10),
+            o: prod % 10
+          });
+        }
+        cells.push(rowArr);
+      }
+
+      const rawSums = [0, 0, 0, 0];
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 2; c++) {
+          const oBand = (1 - c) + (1 - r);
+          const tBand = oBand + 1;
+          rawSums[oBand] += cells[r][c].o;
+          if (tBand <= 3) {
+            rawSums[tBand] += cells[r][c].t;
+          }
+        }
+      }
+
+      const bandDigits = [0, 0, 0, 0];
+      let carry = 0;
+      for (let b = 0; b < 4; b++) {
+        const sum = rawSums[b] + carry;
+        bandDigits[b] = sum % 10;
+        carry = Math.floor(sum / 10);
+      }
+
+      const expectedAnswer = String(
+        (topDigits[0] * 10 + topDigits[1]) * (rightDigits[0] * 10 + rightDigits[1])
+      );
+
+      return {
+        topDigits,
+        rightDigits,
+        cells,
+        bottomResults: [
+          { band: 2, value: bandDigits[2] },
+          { band: 1, value: bandDigits[1] },
+          { band: 0, value: bandDigits[0] }
+        ],
+        expectedAnswer
+      };
+    }
+
+    /* =========================================================================
+       3. DATA ÚKOLŮ PRO ELIASE, ERIKA A JÁJU (PIN: 5 - 9 - 3)
+       ========================================================================= */
+    const KIDS_DATA = [
+      {
+        id: 'elias',
+        name: 'Elias',
+        avatar: '🧑',
+        taskType: 'lattice',
+        taskBadge: 'Indické násobení (2×2)',
+        subtitle: 'Dvouciferné × dvouciferné: nahoře a vpravo čísla, v mřížce desítky/jednotky, dole v řádku šikmé součty.',
+        pinDigit: '5',
+        problems: [
+          {
+            id: 'elias-1',
+            label: '1. příklad',
+            solved: false,
+            data: buildLattice2x2Problem([2, 4], [1, 8]) // 24 * 18 = 432
+          },
+          {
+            id: 'elias-2',
+            label: '2. příklad',
+            solved: false,
+            data: buildLattice2x2Problem([5, 3], [1, 8]) // 53 * 18 = 954
+          },
+          {
+            id: 'elias-3',
+            label: '3. příklad',
+            solved: false,
+            data: buildLattice2x2Problem([2, 7], [2, 3]) // 27 * 23 = 621
+          }
+        ]
+      },
+      {
+        id: 'erik',
+        name: 'Erik',
+        avatar: '👦',
+        taskType: 'lattice',
+        taskBadge: 'Indické násobení (2×2)',
+        subtitle: 'Dvouciferné × dvouciferné: nahoře a vpravo čísla, v mřížce desítky/jednotky, dole v řádku šikmé součty.',
+        pinDigit: '9',
+        problems: [
+          {
+            id: 'erik-1',
+            label: '1. příklad',
+            solved: false,
+            data: buildLattice2x2Problem([4, 6], [1, 5]) // 46 * 15 = 675
+          },
+          {
+            id: 'erik-2',
+            label: '2. příklad',
+            solved: false,
+            data: buildLattice2x2Problem([3, 5], [1, 4]) // 35 * 14 = 490
+          },
+          {
+            id: 'erik-3',
+            label: '3. příklad',
+            solved: false,
+            data: buildLattice2x2Problem([2, 4], [3, 2]) // 24 * 32 = 768
+          }
+        ]
+      },
+      {
+        id: 'jaja',
+        name: 'Jája',
+        avatar: '👧',
+        taskType: 'pyramid',
+        taskBadge: 'Hejného pyramidy',
+        subtitle: 'Každá cihla je součtem dvou cihel přímo pod ní. Sčítej i odečítej!',
+        pinDigit: '3',
+        problems: [
+          // 1. pyramida: základna [12, 0, 6] -> prostřední [12, 6] -> vrchol [18]
+          {
+            id: 'jaja-1',
+            label: '1. pyramida',
+            solved: false,
+            rows: [
+              [ { val: 18, given: false } ],
+              [ { val: 12, given: false }, { val: 6, given: true } ],
+              [ { val: 12, given: true }, { val: 0, given: false }, { val: 6, given: true } ]
+            ]
+          },
+          // 2. pyramida: základna [8, 7, 5] -> prostřední [15, 12] -> vrchol [27]
+          {
+            id: 'jaja-2',
+            label: '2. pyramida',
+            solved: false,
+            rows: [
+              [ { val: 27, given: false } ],
+              [ { val: 15, given: true }, { val: 12, given: true } ],
+              [ { val: 8, given: true }, { val: 7, given: false }, { val: 5, given: true } ]
+            ]
+          },
+          // 3. pyramida: základna [9, 6, 11] -> prostřední [15, 17] -> vrchol [32]
+          {
+            id: 'jaja-3',
+            label: '3. pyramida',
+            solved: false,
+            rows: [
+              [ { val: 32, given: true } ],
+              [ { val: 15, given: false }, { val: 17, given: true } ],
+              [ { val: 9, given: true }, { val: 6, given: false }, { val: 11, given: true } ]
+            ]
+          }
+        ]
+      }
+    ];
+
+    let activeKidId = null;
+    let activeProblemIdx = 0;
+    let typedPin = '';
+    let vaultUnlocked = false;
+
+    function isKidCompleted(kid) {
+      return kid.problems.every((p) => p.solved);
+    }
+
+    function getKidSolvedCount(kid) {
+      return kid.problems.filter((p) => p.solved).length;
+    }
+
+    function getTargetPin() {
+      return KIDS_DATA.map((k) => k.pinDigit).join('');
+    }
+
+    /* =========================================================================
+       4. VYKRESLENÍ HLAVNÍ OBRAZOVKY MIKULÁŠSKÉHO ALZABOXU
+       ========================================================================= */
+    function renderDashboard() {
+      const cardsContainer = document.getElementById('kids-cards');
+      cardsContainer.innerHTML = '';
+
+      let completedKidsCount = 0;
+
+      KIDS_DATA.forEach((kid) => {
+        const done = isKidCompleted(kid);
+        const solvedP = getKidSolvedCount(kid);
+        const totalP = kid.problems.length;
+        if (done) completedKidsCount++;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => openTaskModal(kid.id);
+        card.className = done
+          ? 'text-left rounded-2xl p-3.5 bg-gradient-to-br from-amber-950/85 to-red-950/75 border-2 border-amber-300 shadow-[0_0_18px_rgba(251,191,36,0.28)] transition hover:scale-[1.02] cursor-pointer flex flex-col justify-between'
+          : 'text-left rounded-2xl p-3.5 bg-slate-900/90 hover:bg-red-950/50 border-2 border-slate-700 hover:border-amber-400/80 transition hover:scale-[1.02] cursor-pointer flex flex-col justify-between';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl">${kid.avatar}</span>
+            ${
+              done
+                ? `<span class="px-2 py-0.5 rounded-full bg-amber-300 text-red-950 text-[11px] font-extrabold">👼 HOTOVO</span>`
+                : `<span class="px-2 py-0.5 rounded-full bg-red-600/35 text-amber-200 border border-amber-400/40 text-[11px] font-bold">${solvedP}/${totalP} ÚKOLŮ</span>`
+            }
+          </div>
+          <div>
+            <div class="font-fun text-lg font-bold text-white leading-tight">${kid.name}</div>
+            <div class="text-xs text-amber-200/75 mt-0.5">${kid.taskBadge}</div>
+          </div>
+          <div class="mt-2.5 pt-2 border-t border-amber-500/20 flex items-center justify-between text-xs">
+            <span class="text-slate-300">Číslice PINu:</span>
+            <span class="font-mono font-extrabold text-sm ${done ? 'text-amber-300' : 'text-slate-500'}">
+              ${done ? `[ ${kid.pinDigit} ]` : '[ ? ]'}
+            </span>
+          </div>
+        `;
+        cardsContainer.appendChild(card);
+
+        const lockerEl = document.getElementById(`locker-${kid.id}`);
+        const lockerIcon = document.getElementById(`locker-icon-${kid.id}`);
+        const lockerSub = document.getElementById(`locker-sub-${kid.id}`);
+        if (done) {
+          lockerEl.classList.add('unlocked');
+          lockerIcon.textContent = '👼';
+          lockerSub.textContent = `Číslice: ${kid.pinDigit}`;
+          lockerSub.className = 'text-[11px] font-bold text-amber-200';
+        } else {
+          lockerEl.classList.remove('unlocked');
+          lockerIcon.textContent = '😈';
+          lockerSub.textContent = `${solvedP} / ${totalP} úkoly`;
+          lockerSub.className = 'text-[11px] text-amber-200/75';
+        }
+      });
+
+      document.getElementById('progress-badge').textContent = `Pečetě: ${completedKidsCount} / 3`;
+
+      const pinSlots = document.getElementById('pin-slots');
+      pinSlots.innerHTML = KIDS_DATA.map((kid) => {
+        const done = isKidCompleted(kid);
+        return `
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-mono text-2xl font-extrabold border-2 transition-all ${
+              done
+                ? 'bg-gradient-to-b from-amber-300 to-amber-500 border-yellow-100 text-red-950 shadow-[0_0_16px_rgba(251,191,36,0.55)]'
+                : 'bg-slate-900 border-red-800/80 text-slate-600'
+            }">
+              ${done ? kid.pinDigit : '🔒'}
+            </div>
+            <span class="text-[10px] font-bold text-amber-200 mt-1">${kid.name}</span>
+          </div>
+        `;
+      }).join('');
+
+      const allDone = KIDS_DATA.every(isKidCompleted);
+      const keypadButtons = document.querySelectorAll('#numpad button');
+      const statusPill = document.getElementById('keypad-status-pill');
+      const bannerIcon = document.getElementById('banner-icon');
+      const bannerText = document.getElementById('banner-text');
+
+      if (allDone) {
+        keypadButtons.forEach((btn) => (btn.disabled = false));
+        statusPill.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/50 text-xs font-bold mb-2';
+        statusPill.textContent = `👼 Všechny pečetě odemčeny! Společný PIN: ${getTargetPin()}`;
+        document.getElementById('keypad-section').classList.add('border-amber-300');
+
+        if (!vaultUnlocked) {
+          bannerIcon.textContent = '👼';
+          bannerText.innerHTML = `Sláva! Všechny tři pečetě jsou odemčené! Naťukejte na klávesnici kód <strong class="text-amber-300 font-mono text-base">${getTargetPin()}</strong> a potvrďte tlačítkem <strong class="text-amber-300">OK</strong>!`;
+        }
+      } else {
+        keypadButtons.forEach((btn) => (btn.disabled = true));
+        statusPill.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-amber-500/30 text-xs font-bold text-amber-300 mb-2';
+        statusPill.textContent = '🔒 Čeká se na všechna andělská razítka';
+        document.getElementById('keypad-section').classList.remove('border-amber-300');
+      }
+    }
+
+    /* =========================================================================
+       5. MODÁLNÍ OKNO ÚKOLŮ (PŘEPÍNÁNÍ MEZI 3 PŘÍKLADY KAŽDÉHO DÍTĚTE)
+       ========================================================================= */
+    function openTaskModal(kidId, preferredIdx = null) {
+      playBellClick();
+      activeKidId = kidId;
+      const kid = KIDS_DATA.find((k) => k.id === kidId);
+      if (!kid) return;
+
+      if (preferredIdx !== null) {
+        activeProblemIdx = preferredIdx;
+      } else {
+        const firstUnsolved = kid.problems.findIndex((p) => !p.solved);
+        activeProblemIdx = firstUnsolved !== -1 ? firstUnsolved : 0;
+      }
+
+      document.getElementById('modal-avatar').textContent = kid.avatar;
+      document.getElementById('modal-title').textContent = `Úkoly pro ${kid.name === 'Jája' ? 'Jáju' : kid.name + 'a'}`;
+      document.getElementById('modal-tag').textContent = `${kid.taskBadge} (${getKidSolvedCount(kid)}/3)`;
+      document.getElementById('modal-subtitle').textContent = kid.subtitle;
+
+      const helpBox = document.getElementById('modal-help-box');
+      if (kid.taskType === 'lattice') {
+        helpBox.innerHTML = `
+          <p class="font-bold text-amber-300 mb-1">👼 Jak na indické násobení 2×2:</p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>Nahoře jsou číslice prvního čísla (např. <strong>2</strong> a <strong>4</strong>), vpravo číslice druhého čísla (např. <strong>1</strong> a <strong>8</strong>).</li>
+            <li>Každý čtverec je rozdělen úhlopříčkou (<strong>/</strong>) z pravého horního do levého dolního rohu: <strong>vlevo nahoře jsou desítky</strong>, <strong>vpravo dole jednotky</strong>.</li>
+            <li>Kliknutím do políčka se zvýrazní příslušný šikmý pruh. Všechna <strong>3 výsledková políčka</strong> jsou v jedné vodorovné řádce dole pod mřížkou (nezapomeň na přenosy desítek!).</li>
+          </ol>
+        `;
+      } else {
+        helpBox.innerHTML = `
+          <p class="font-bold text-amber-300 mb-1">👼 Jak na 3patrovou Hejného pyramidu:</p>
+          <p>Každá cihla je součtem dvou cihel přímo pod ní. Když znáš horní cihlu a jednu dolní, druhou dolní najdeš <strong>odčítáním</strong>. Kliknutím na cihlu se zvýrazní související trojice cihel!</p>
+        `;
+      }
+
+      renderProblemModalContent();
+
+      const modal = document.getElementById('task-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTaskModal() {
+      playBellClick();
+      const modal = document.getElementById('task-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeKidId = null;
+    }
+
+    function toggleHelpBox() {
+      playBellClick();
+      document.getElementById('modal-help-box').classList.toggle('hidden');
+    }
+
+    function selectProblemTab(idx) {
+      playBellClick();
+      activeProblemIdx = idx;
+      renderProblemModalContent();
+    }
+
+    function renderProblemModalContent() {
+      const kid = KIDS_DATA.find((k) => k.id === activeKidId);
+      if (!kid) return;
+
+      const tabsContainer = document.getElementById('problem-tabs');
+      tabsContainer.innerHTML = kid.problems.map((prob, idx) => {
+        const isCurrent = idx === activeProblemIdx;
+        const baseCls = isCurrent
+          ? 'bg-amber-400 text-red-950 border-yellow-200 shadow'
+          : prob.solved
+            ? 'bg-emerald-950/80 text-emerald-200 border-emerald-500/50 hover:bg-emerald-900/70'
+            : 'bg-slate-800 text-slate-200 border-slate-600 hover:border-amber-400/60';
+        return `
+          <button type="button" onclick="selectProblemTab(${idx})" class="px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-bold transition cursor-pointer ${baseCls}">
+            ${prob.solved ? '✓ ' : ''}${prob.label}
+          </button>
+        `;
+      }).join('');
+
+      const feedback = document.getElementById('modal-feedback');
+      feedback.classList.add('hidden');
+
+      const prob = kid.problems[activeProblemIdx];
+      const taskBody = document.getElementById('modal-task-body');
+
+      if (kid.taskType === 'lattice') {
+        taskBody.innerHTML = renderLattice2x2HTML(prob);
+      } else {
+        taskBody.innerHTML = renderPyramidProblemHTML(prob);
+      }
+
+      document.getElementById('modal-tag').textContent = `${kid.taskBadge} (${getKidSolvedCount(kid)}/3)`;
+    }
+
+    /* -------------------------------------------------------------------------
+       Vykreslení dvouciferné mřížky 2×2:
+       VŠECHNA 3 výsledková políčka jsou v JEDNÉ vodorovné řádce dole pod
+       mřížkou (řádek 4, sloupce 1, 2, 3), žádné políčko vlevo vedle řádku mřížky.
+       ------------------------------------------------------------------------- */
+    function renderLattice2x2HTML(prob) {
+      const { topDigits, rightDigits, cells, bottomResults, expectedAnswer } = prob.data;
+      const prefill = prob.solved;
+      const numA = topDigits[0] * 10 + topDigits[1];
+      const numB = rightDigits[0] * 10 + rightDigits[1];
+
+      function renderBoxCell(r, c) {
+        const oBand = (1 - c) + (1 - r);
+        const tBand = oBand + 1;
+        const tVal = prefill ? cells[r][c].t : '';
+        const oVal = prefill ? cells[r][c].o : '';
+        const corrCls = prefill ? 'field-correct' : '';
+
+        return `
+          <div class="lattice-slot">
+            <div class="lattice-box-2x2 rounded-lg">
+              <div id="zone-t-${r}-${c}" class="lattice-tens-zone" data-zone-band="${tBand}"></div>
+              <div id="zone-o-${r}-${c}" class="lattice-ones-zone" data-zone-band="${oBand}"></div>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="lattice-diag-line">
+                <line x1="100" y1="0" x2="0" y2="100" stroke="#cbd5e1" stroke-width="3" />
+              </svg>
+              <input type="number" min="0" max="9"
+                data-role="cell" data-r="${r}" data-c="${c}" data-part="t" data-band="${tBand}"
+                value="${tVal}"
+                oninput="limitOneDigit(this)"
+                onfocus="highlightLatticeBand(${tBand})"
+                class="lattice-mini-input absolute top-1.5 left-1.5 ${corrCls}"
+                aria-label="Desítky řádek ${r + 1}, sloupec ${c + 1}" />
+              <input type="number" min="0" max="9"
+                data-role="cell" data-r="${r}" data-c="${c}" data-part="o" data-band="${oBand}"
+                value="${oVal}"
+                oninput="limitOneDigit(this)"
+                onfocus="highlightLatticeBand(${oBand})"
+                class="lattice-mini-input absolute bottom-1.5 right-1.5 ${corrCls}"
+                aria-label="Jednotky řádek ${r + 1}, sloupec ${c + 1}" />
+            </div>
+          </div>
+        `;
+      }
+
+      const corrCls = prefill ? 'field-correct' : '';
+
+      return `
+        <div class="flex flex-col items-center">
+          <div class="text-center mb-2">
+            <span class="inline-block px-4 py-1 rounded-xl bg-red-950/85 border border-amber-400/50 font-fun text-xl sm:text-2xl font-bold text-amber-300">
+              ${numA} × ${numB} = ?
+            </span>
+          </div>
+
+          <div class="lattice-2x2-board">
+            <!-- Řádek 1: horní číslice prvního čísla nad sloupci 2 a 3 -->
+            <div class="lattice-slot"></div>
+            <div class="lattice-slot font-fun text-2xl sm:text-3xl font-bold text-amber-300">${topDigits[0]}</div>
+            <div class="lattice-slot font-fun text-2xl sm:text-3xl font-bold text-amber-300">${topDigits[1]}</div>
+            <div class="lattice-slot"></div>
+
+            <!-- Řádek 2: vlevo prázdno, buňky (0,0) a (0,1), vpravo první číslice druhého čísla -->
+            <div class="lattice-slot"></div>
+            ${renderBoxCell(0, 0)}
+            ${renderBoxCell(0, 1)}
+            <div class="lattice-slot font-fun text-2xl sm:text-3xl font-bold text-sky-400">${rightDigits[0]}</div>
+
+            <!-- Řádek 3: vlevo prázdno (žádné výsledkové políčko vlevo), buňky (1,0) a (1,1), vpravo druhá číslice -->
+            <div class="lattice-slot"></div>
+            ${renderBoxCell(1, 0)}
+            ${renderBoxCell(1, 1)}
+            <div class="lattice-slot font-fun text-2xl sm:text-3xl font-bold text-sky-400">${rightDigits[1]}</div>
+
+            <!-- Řádek 4: VŠECHNA 3 výsledková políčka v JEDNÉ vodorovné řádce dole pod mřížkou -->
+            <div class="lattice-slot">
+              <input type="number" min="0" max="9"
+                data-role="bot-res" data-idx="0" data-band="${bottomResults[0].band}"
+                value="${prefill ? bottomResults[0].value : ''}"
+                oninput="limitOneDigit(this)"
+                onfocus="highlightLatticeBand(${bottomResults[0].band})"
+                class="lattice-result-input ${corrCls}"
+                aria-label="První dolní výsledek" />
+            </div>
+            <div class="lattice-slot">
+              <input type="number" min="0" max="9"
+                data-role="bot-res" data-idx="1" data-band="${bottomResults[1].band}"
+                value="${prefill ? bottomResults[1].value : ''}"
+                oninput="limitOneDigit(this)"
+                onfocus="highlightLatticeBand(${bottomResults[1].band})"
+                class="lattice-result-input ${corrCls}"
+                aria-label="Druhý dolní výsledek" />
+            </div>
+            <div class="lattice-slot">
+              <input type="number" min="0" max="9"
+                data-role="bot-res" data-idx="2" data-band="${bottomResults[2].band}"
+                value="${prefill ? bottomResults[2].value : ''}"
+                oninput="limitOneDigit(this)"
+                onfocus="highlightLatticeBand(${bottomResults[2].band})"
+                class="lattice-result-input ${corrCls}"
+                aria-label="Třetí dolní výsledek" />
+            </div>
+            <div class="lattice-slot"></div>
+          </div>
+
+          <!-- Celkový součet příkladu -->
+          <div class="mt-3 flex flex-wrap items-center justify-center gap-2 bg-red-950/65 border border-amber-500/40 rounded-2xl px-4 py-2.5">
+            <label for="lattice-final-answer" class="font-fun text-base sm:text-lg font-bold text-white">
+              Výsledek ${numA} × ${numB} =
+            </label>
+            <input type="number" id="lattice-final-answer"
+              value="${prefill ? expectedAnswer : ''}"
+              placeholder="?"
+              onfocus="highlightLatticeBand(-1)"
+              oninput="this.classList.remove('field-wrong','field-correct'); playBellClick();"
+              class="w-28 text-center font-fun text-xl font-extrabold py-1.5 px-2 rounded-xl bg-white text-slate-900 border-2 border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-300 ${prefill ? 'field-correct' : ''}" />
+          </div>
+        </div>
+      `;
+    }
+
+    function highlightLatticeBand(bandIdx) {
+      document.querySelectorAll('[data-zone-band]').forEach((zone) => {
+        if (Number(zone.dataset.zoneBand) === bandIdx) {
+          zone.classList.add('band-active');
+        } else {
+          zone.classList.remove('band-active');
+        }
+      });
+
+      document.querySelectorAll('#modal-task-body input[data-band]').forEach((inp) => {
+        if (Number(inp.dataset.band) === bandIdx) {
+          inp.classList.add('band-ring');
+        } else {
+          inp.classList.remove('band-ring');
+        }
+      });
+    }
+
+    function limitOneDigit(el) {
+      playBellClick();
+      el.classList.remove('field-wrong', 'field-correct');
+      if (el.value.length > 1) {
+        el.value = el.value.slice(-1);
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       Vykreslení 3PATROVÉ PYRAMIDY pro Jáju na zlatohnědém trojúhelníku
+       ------------------------------------------------------------------------- */
+    function renderPyramidProblemHTML(prob) {
+      const rows = prob.rows;
+      const prefill = prob.solved;
+
+      let html = `
+        <div class="relative w-full max-w-[380px] h-[270px] sm:h-[295px] mx-auto select-none flex flex-col items-center justify-end pb-2 px-2">
+          <div class="hejni-triangle-bg absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10 w-full flex flex-col items-center gap-2.5">
+      `;
+
+      rows.forEach((row, rIdx) => {
+        html += `<div class="flex items-center justify-center gap-2.5 sm:gap-3.5">`;
+        row.forEach((cell, cIdx) => {
+          if (cell.given) {
+            html += `
+              <div id="pyr-cell-${rIdx}-${cIdx}"
+                onclick="highlightPyramidTriple(${rIdx}, ${cIdx})"
+                class="hejni-brick-given w-14 h-12 sm:w-16 sm:h-13 rounded-xl flex items-center justify-center font-fun text-lg sm:text-xl font-extrabold cursor-pointer transition-all">
+                ${cell.val}
+              </div>
+            `;
+          } else {
+            html += `
+              <input type="number" id="pyr-cell-${rIdx}-${cIdx}"
+                data-role="pyr" data-r="${rIdx}" data-c="${cIdx}"
+                value="${prefill ? cell.val : ''}"
+                onfocus="highlightPyramidTriple(${rIdx}, ${cIdx})"
+                oninput="this.classList.remove('field-wrong','field-correct'); playBellClick();"
+                placeholder="?"
+                aria-label="Řádek ${rIdx + 1}, sloupec ${cIdx + 1}"
+                class="hejni-brick-input w-14 h-12 sm:w-16 sm:h-13 rounded-xl text-center font-fun text-lg sm:text-xl font-extrabold transition-all ${
+                  prefill ? 'field-correct' : ''
+                }" />
+            `;
+          }
+        });
+        html += `</div>`;
+      });
+
+      html += `
+          </div>
+        </div>
+        <p class="text-xs text-amber-200/85 mt-2 text-center">
+          Tip od anděla: Klikni na jakoukoli cihlu a rozsvítí se ti související trojice cihel (horní a dvě dolní)!
+        </p>
+      `;
+
+      return html;
+    }
+
+    function highlightPyramidTriple(rIdx, cIdx) {
+      document.querySelectorAll('[id^="pyr-cell-"]').forEach((el) => {
+        el.classList.remove('pyr-active-target', 'pyr-related-brick');
+      });
+
+      const activeEl = document.getElementById(`pyr-cell-${rIdx}-${cIdx}`);
+      if (activeEl) activeEl.classList.add('pyr-active-target');
+
+      const childL = document.getElementById(`pyr-cell-${rIdx + 1}-${cIdx}`);
+      const childR = document.getElementById(`pyr-cell-${rIdx + 1}-${cIdx + 1}`);
+      if (childL) childL.classList.add('pyr-related-brick');
+      if (childR) childR.classList.add('pyr-related-brick');
+
+      if (rIdx > 0) {
+        const kid = KIDS_DATA.find((k) => k.id === activeKidId);
+        const prob = kid ? kid.problems[activeProblemIdx] : null;
+        if (prob) {
+          const upperRowLen = prob.rows[rIdx - 1].length;
+          if (cIdx < upperRowLen) {
+            const parentRight = document.getElementById(`pyr-cell-${rIdx - 1}-${cIdx}`);
+            if (parentRight) parentRight.classList.add('pyr-related-brick');
+          }
+          if (cIdx - 1 >= 0) {
+            const parentLeft = document.getElementById(`pyr-cell-${rIdx - 1}-${cIdx - 1}`);
+            if (parentLeft) parentLeft.classList.add('pyr-related-brick');
+          }
+        }
+      }
+    }
+
+    /* =========================================================================
+       6. KONTROLA AKTUÁLNÍHO PŘÍKLADU
+       ========================================================================= */
+    function checkCurrentProblem() {
+      const kid = KIDS_DATA.find((k) => k.id === activeKidId);
+      if (!kid) return;
+
+      const prob = kid.problems[activeProblemIdx];
+      const feedback = document.getElementById('modal-feedback');
+      const card = document.getElementById('task-modal-card');
+      card.classList.remove('shake');
+
+      if (kid.taskType === 'lattice') {
+        const { cells, bottomResults, expectedAnswer } = prob.data;
+        let ok = true;
+
+        document.querySelectorAll('#modal-task-body input[data-role="cell"]').forEach((inp) => {
+          const r = Number(inp.dataset.r);
+          const c = Number(inp.dataset.c);
+          const part = inp.dataset.part;
+          const expected = cells[r][c][part];
+          const val = inp.value.trim();
+
+          if (val !== '' && Number(val) === expected) {
+            inp.classList.add('field-correct');
+            inp.classList.remove('field-wrong');
+          } else {
+            inp.classList.add('field-wrong');
+            inp.classList.remove('field-correct');
+            ok = false;
+          }
+        });
+
+        document.querySelectorAll('#modal-task-body input[data-role="bot-res"]').forEach((inp) => {
+          const idx = Number(inp.dataset.idx);
+          const expected = bottomResults[idx].value;
+          const val = inp.value.trim();
+
+          if (val !== '' && Number(val) === expected) {
+            inp.classList.add('field-correct');
+            inp.classList.remove('field-wrong');
+          } else {
+            inp.classList.add('field-wrong');
+            inp.classList.remove('field-correct');
+            ok = false;
+          }
+        });
+
+        const finalInp = document.getElementById('lattice-final-answer');
+        const finalOk = finalInp.value.trim() === expectedAnswer;
+        if (finalOk) {
+          finalInp.classList.remove('field-wrong');
+          finalInp.classList.add('field-correct');
+        } else {
+          finalInp.classList.remove('field-correct');
+          finalInp.classList.add('field-wrong');
+          ok = false;
+        }
+
+        if (ok) {
+          handleProblemSolved(kid, prob);
+        } else {
+          playDevilGrowl();
+          void card.offsetWidth;
+          card.classList.add('shake');
+          feedback.className = 'rounded-xl p-3 mb-3 text-sm font-semibold text-center bg-red-950/90 border border-red-500 text-rose-200';
+          feedback.textContent = '😈 Brrr! Čertík hlásí chybičku v označených políčkách. Zkontroluj desítky, jednotky i dolní výsledná políčka!';
+          feedback.classList.remove('hidden');
+        }
+      } else if (kid.taskType === 'pyramid') {
+        let ok = true;
+
+        document.querySelectorAll('#modal-task-body input[data-role="pyr"]').forEach((inp) => {
+          const r = Number(inp.dataset.r);
+          const c = Number(inp.dataset.c);
+          const expected = prob.rows[r][c].val;
+          const val = inp.value.trim();
+
+          if (val !== '' && Number(val) === expected) {
+            inp.classList.remove('field-wrong');
+            inp.classList.add('field-correct');
+          } else {
+            inp.classList.remove('field-correct');
+            inp.classList.add('field-wrong');
+            ok = false;
+          }
+        });
+
+        if (ok) {
+          handleProblemSolved(kid, prob);
+        } else {
+          playDevilGrowl();
+          void card.offsetWidth;
+          card.classList.add('shake');
+          feedback.className = 'rounded-xl p-3 mb-3 text-sm font-semibold text-center bg-red-950/90 border border-red-500 text-rose-200';
+          feedback.textContent = '😈 Brrr! Čertík našel chybu. Nezapomeň: každá cihla je součtem dvou cihel přímo pod ní!';
+          feedback.classList.remove('hidden');
+        }
+      }
+    }
+
+    function handleProblemSolved(kid, prob) {
+      prob.solved = true;
+      playAngelChime();
+      renderDashboard();
+
+      const kidDone = isKidCompleted(kid);
+      const feedback = document.getElementById('modal-feedback');
+      feedback.className = 'rounded-xl p-3.5 mb-3 text-sm sm:text-base font-bold text-center bg-amber-400/20 border border-amber-300 text-amber-100 pop-in';
+
+      if (kidDone) {
+        feedback.innerHTML = `👼 Paráda! Splnil jsi všechny 3 úkoly a odemykáš číslici PINu <span class="inline-block px-2.5 py-0.5 mx-1 rounded bg-amber-300 text-red-950 font-mono text-lg">${kid.pinDigit}</span>!`;
+        setTimeout(() => {
+          if (activeKidId === kid.id) closeTaskModal();
+        }, 1600);
+      } else {
+        const nextIdx = kid.problems.findIndex((p) => !p.solved);
+        feedback.innerHTML = `👼 Správně! Ještě zbývá splnit ${3 - getKidSolvedCount(kid)} úkol(y) k odemčení číslice PINu.`;
+        renderProblemModalContent();
+        if (nextIdx !== -1) {
+          setTimeout(() => {
+            if (activeKidId === kid.id) {
+              activeProblemIdx = nextIdx;
+              renderProblemModalContent();
+            }
+          }, 1100);
+        }
+      }
+    }
+
+    /* =========================================================================
+       7. NUMERICKÁ KLÁVESNICE & OTEVŘENÍ MIKULÁŠSKÉ SCHRÁNKY (PIN 593)
+       ========================================================================= */
+    function pressKey(digit) {
+      if (vaultUnlocked) return;
+      playBellClick();
+      document.getElementById('keypad-feedback').textContent = '';
+      if (typedPin.length < 3) {
+        typedPin += digit;
+        updateTypedPinDisplay();
+      }
+    }
+
+    function clearPinInput() {
+      playBellClick();
+      typedPin = typedPin.slice(0, -1);
+      document.getElementById('keypad-feedback').textContent = '';
+      updateTypedPinDisplay();
+    }
+
+    function updateTypedPinDisplay() {
+      document.getElementById('typed-pin-display').textContent = typedPin.padEnd(3, '_');
+    }
+
+    function submitPinCode() {
+      const target = getTargetPin();
+      const feedbackEl = document.getElementById('keypad-feedback');
+      const keypadSec = document.getElementById('keypad-section');
+
+      if (typedPin.length < 3) {
+        playDevilGrowl();
+        feedbackEl.textContent = '😈 Zadejte všechny 3 číslice mikulášského kódu!';
+        return;
+      }
+
+      if (typedPin === target) {
+        vaultUnlocked = true;
+        feedbackEl.className = 'text-xs font-bold mt-2 min-h-[18px] text-amber-300';
+        feedbackEl.textContent = '👼 Správný PIN! Otevírám mikulášskou schránku...';
+        openGiftVault();
+      } else {
+        playDevilGrowl();
+        keypadSec.classList.remove('shake');
+        void keypadSec.offsetWidth;
+        keypadSec.classList.add('shake');
+        feedbackEl.className = 'text-xs font-semibold mt-2 min-h-[18px] text-rose-300';
+        feedbackEl.textContent = `😈 Brrr! Nesprávný PIN (${typedPin}). Zkuste odemčené číslice (${target.split('').join(' – ')}) a stiskněte OK!`;
+        typedPin = '';
+        updateTypedPinDisplay();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (activeKidId !== null) return;
+      const allDone = KIDS_DATA.every(isKidCompleted);
+      if (!allDone || vaultUnlocked) return;
+
+      if (e.key >= '0' && e.key <= '9') {
+        pressKey(e.key);
+      } else if (e.key === 'Backspace') {
+        clearPinInput();
+      } else if (e.key === 'Enter') {
+        submitPinCode();
+      }
+    });
+
+    function openGiftVault() {
+      const lockBadge = document.getElementById('vault-lock-badge');
+      lockBadge.className = 'px-3 py-1 rounded-full bg-amber-300 text-red-950 text-xs font-extrabold';
+      lockBadge.textContent = '👼 ODEMČENO';
+
+      document.getElementById('gift-vault-door').classList.add('open');
+
+      document.getElementById('banner-icon').textContent = '🎉';
+      document.getElementById('banner-text').innerHTML = `<strong class="text-amber-300">MIKULÁŠSKÁ SCHRÁNKA OTEVŘENA!</strong> O jarních prázdninách jedeme do <strong class="text-yellow-200">CENTRA BABYLON LIBEREC</strong>!`;
+
+      triggerCelebrationEffects();
+
+      setTimeout(() => {
+        openGrandVoucherModal();
+      }, 1250);
+    }
+
+    function openGrandVoucherModal() {
+      const modal = document.getElementById('voucher-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      triggerCelebrationEffects();
+    }
+
+    function closeVoucherModal() {
+      playBellClick();
+      const modal = document.getElementById('voucher-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function parentQuickUnlock() {
+      KIDS_DATA.forEach((kid) => {
+        kid.problems.forEach((p) => (p.solved = true));
+      });
+      playAngelChime();
+      renderDashboard();
+    }
+
+    /* =========================================================================
+       8. SNĚŽENÍ & KONFETY
+       ========================================================================= */
+    function initSnowfall() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let flakes = [];
+
+      function resizeSnow() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeSnow();
+      window.addEventListener('resize', resizeSnow);
+
+      for (let i = 0; i < 85; i++) {
+        flakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.8 + 1.2,
+          speedY: Math.random() * 1.1 + 0.4,
+          drift: Math.random() * 0.6 - 0.3,
+          opacity: Math.random() * 0.65 + 0.25
+        });
+      }
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        flakes.forEach((f) => {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.drift;
+
+          if (f.y > canvas.height) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width) f.x = 0;
+          if (f.x < 0) f.x = canvas.width;
+        });
+        requestAnimationFrame(drawSnow);
+      }
+
+      drawSnow();
+    }
+
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function triggerCelebrationEffects() {
+      playChristmasFanfare();
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#fde047', '#f59e0b', '#ef4444', '#ffffff', '#fef08a', '#dc2626'];
+      confettiParticles = [];
+
+      for (let i = 0; i < 160; i++) {
+        confettiParticles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 5,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3.8,
+          vy: Math.random() * 3.8 + 2.2,
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 9,
+          isSnowflake: Math.random() > 0.65
+        });
+      }
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let activeCount = 0;
+
+        confettiParticles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.spin;
+
+          if (p.y < canvas.height + 20) {
+            activeCount++;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.angle * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            if (p.isSnowflake) {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            }
+            ctx.restore();
+          }
+        });
+
+        if (activeCount > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      animateConfetti();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    /* =========================================================================
+       9. RESET HRY
+       ========================================================================= */
+    function askResetGame() {
+      playBellClick();
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      playBellClick();
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmResetGame() {
+      closeResetModal();
+      KIDS_DATA.forEach((kid) => {
+        kid.problems.forEach((p) => (p.solved = false));
+      });
+      typedPin = '';
+      vaultUnlocked = false;
+      updateTypedPinDisplay();
+
+      document.getElementById('keypad-feedback').textContent = '';
+      document.getElementById('gift-vault-door').classList.remove('open');
+
+      const lockBadge = document.getElementById('vault-lock-badge');
+      lockBadge.className = 'px-3 py-1 rounded-full bg-black/40 text-amber-200 border border-amber-400/50 text-xs font-bold';
+      lockBadge.textContent = '🔒 ZAPEČETĚNO';
+
+      document.getElementById('banner-icon').textContent = '🎅';
+      document.getElementById('banner-text').innerHTML = `Ho ho ho, <strong class="text-amber-300">Eliasi, Eriku a Jájo</strong>! Každý z vás má <strong class="text-amber-200">3 úkoly</strong>. Až je splníte, odemknete číslici společného PINu!`;
+
+      renderDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initSnowfall();
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
